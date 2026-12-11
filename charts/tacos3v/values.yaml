@@ -13,3 +13,4 @@ imagePullSecrets: []
 ingress:
   host: tacos.k8s.jnbvnt.fr
   clusterIssuer: local-ca
+# test pipeline 1796992417

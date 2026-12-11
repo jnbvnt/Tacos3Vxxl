@@ -5,8 +5,8 @@ backend:
 frontend:
   image: axelynov31/tacos-frontend:latest
 
-# Always: with the "latest" tag, get the newest image at each pod start.
-imagePullPolicy: Always
+# IfNotPresent: pull only once. "Always" hits the Docker Hub rate limit (429 Too Many Requests).
+imagePullPolicy: IfNotPresent
 # Example: [{ name: ghcr }] for a private registry.
 imagePullSecrets: []
 

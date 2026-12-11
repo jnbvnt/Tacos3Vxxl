@@ -1,0 +1,18 @@
+# Overrides the Traefik chart bundled with K3s.
+# The Docker Traefik already uses ports 80/443 on the host,
+# so the K3s Traefik is exposed as a NodePort on 30080/30443.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    service:
+      spec:
+        type: NodePort   # K3s sets service.spec.type=LoadBalancer, so override it here
+    ports:
+      web:
+        nodePort: 30080
+      websecure:
+        nodePort: 30443

@@ -1,0 +1,25 @@
+# All traffic goes to the frontend. Its nginx sends /api/ to the backend.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tacos3v
+  annotations:
+    # cert-manager reads this annotation and creates the TLS secret below.
+    cert-manager.io/cluster-issuer: {{ .Values.ingress.clusterIssuer }}
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - {{ .Values.ingress.host }}
+      secretName: tacos3v-tls
+  rules:
+    - host: {{ .Values.ingress.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  name: http

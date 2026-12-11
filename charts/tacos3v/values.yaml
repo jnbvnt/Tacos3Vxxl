@@ -1,0 +1,15 @@
+# Public images of the Tacos3V app (Docker Hub), used without changes.
+backend:
+  image: axelynov31/tacos-backend:latest
+
+frontend:
+  image: axelynov31/tacos-frontend:latest
+
+# Always: with the "latest" tag, get the newest image at each pod start.
+imagePullPolicy: Always
+# Example: [{ name: ghcr }] for a private registry.
+imagePullSecrets: []
+
+ingress:
+  host: tacos.k8s.jnbvnt.fr
+  clusterIssuer: local-ca

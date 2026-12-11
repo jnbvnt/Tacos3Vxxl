@@ -1,0 +1,6 @@
+apiVersion: v2
+name: tacos3v
+description: Tacos3V website (Nginx frontend + Express backend), from github.com/Axelb31/Tacos3V
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

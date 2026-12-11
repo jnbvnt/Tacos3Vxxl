@@ -12,4 +12,4 @@ imagePullSecrets: []
 
 ingress:
   host: tacos.k8s.jnbvnt.fr
-  clusterIssuer: local-ca
+  clusterIssuer: letsencrypt-staging
